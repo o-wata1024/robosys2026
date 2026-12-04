@@ -21,11 +21,11 @@ Todo Managerは、ターミナル上でタスクを登録・管理するため�
 
 ## 動作環境
 
-・OS : Ubuntu 24.04.1 LTS
+-OS : Ubuntu 24.04.1 LTS
 
-・Python : Python 3.12.3
+-Python : Python 3.12.3
 
-・使用ライブラリ : Python標準ライブラリ
+-使用ライブラリ : Python標準ライブラリ
 
 ## インストール方法
 
@@ -75,10 +75,13 @@ $ python3 todo.py remove 1
 
 ## 使用技術
 
-・Python3
-・argparse
-・json
-・pathlib
+-Python3
+
+-argparse
+
+-json
+
+-pathlib
 
 ## ライセンス
 
