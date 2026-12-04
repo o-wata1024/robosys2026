@@ -45,29 +45,29 @@
 
 ### タスクの追加
 
-'echo "task" | ./todo'
+$ echo "task" | ./todo
 
 出力例: Task added: task
 
 ### タスク一覧の表示
 
- $ python3 todo.py list
+$ python3 todo.py list
 
- 出力例:ID  TASK
+出力例:ID  TASK
 
          1  task
 
 ### タスクの完了
 
- $ python3 todo.py done 1 (リスト内で表示された数字で)
+$ python3 todo.py done 1 (リスト内で表示された数字で)
 
- 出力例:Task completed: task
+出力例:Task completed: task
 
 ### タスクの削除
 
- $ python3 todo.py remove 1
+$ python3 todo.py remove 1
 
- 出力例:Task removed: task
+出力例:Task removed: task
 
 ### データの保存
 
