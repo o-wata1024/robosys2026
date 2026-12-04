@@ -11,21 +11,21 @@ trap 'rm -rf "$tmp"' EXIT
 export HOME="$tmp"
 
 # タスクを追加
-python3 todo.py add "test task"
+echo "test task" | ./todo add 2>/dev/null
 
 # 一覧に表示されるか
-python3 todo.py list | grep -q "test task"
+./todo list | grep -q "test task"
 
 # タスクを完了する
-python3 todo.py done 1
+echo 1 | ./todo done 2>/dev/null
 
 # 完了後に一覧が空になるか
-python3 todo.py list | grep -q "No tasks."
+./todo list 2>&1 | grep -q "No tasks."
 
 # タスクの削除
-python3 todo.py add "test task"
-python3 todo.py remove 1
-python3 todo.py list | grep -q "No tasks."
+echo "test task" | ./todo add
+echo 1 | ./todo remove
+./todo list | grep -q "No tasks."
 
 echo "TODO test passed"
 
