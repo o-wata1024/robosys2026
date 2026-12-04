@@ -41,7 +41,7 @@ def add_task(args):					 #タスクの追加
 def list_tasks(args):					 #Todoのリスト表示
     tasks = load_tasks()
     if not tasks:					 #リストがなかった場合
-        print("No tasks.")
+        print("No tasks.", file=sys.stderr)
         return
     print("ID TASK")
     for task in tasks:
