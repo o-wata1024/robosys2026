@@ -45,9 +45,9 @@
 
 ### タスクの追加
 
- $ python3 todo.py add "task"
+'echo "task" | ./todo'
 
- 出力例: Task added: task
+出力例: Task added: task
 
 ### タスク一覧の表示
 
