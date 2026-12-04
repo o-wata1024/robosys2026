@@ -66,16 +66,28 @@ def done_task(args):					 #タスク完了
             print(f'Task completed: {task["task"]}', file=sys.stderr)
             return
     print("Task not found.", file=sys.stderr)
+
 def remove_task(args):					 #タスクの削除
     tasks = load_tasks()
+
+    if args.id is None:
+        task_id = sys.stdin.read().strip()
+        try:
+            task_id = int(task_id)
+        except ValueError:
+            print("Invalid task ID.", file=sys.stderr)
+            return
+    else:
+        task_id = args.id
     for task in tasks:
-        if task["id"] == args.id:
+        if task["id"] == task_id:
             tasks.remove(task)
             reset_ids(tasks)
             save_tasks(tasks)
-            print(f'Task removed: {task["task"]}')
+            print(f'Task removed: {task["task"]}', file=sys.stderr)
             return
-    print("Task not found.")
+
+    print("Task not found.", file=sys.stderr)
 
 def main():
     parser = argparse.ArgumentParser(
@@ -97,7 +109,7 @@ def main():
     done_parser.set_defaults(func=done_task)
 
     remove_parser = subparsers.add_parser("remove")
-    remove_parser.add_argument("id", type = int)
+    remove_parser.add_argument("id", type = int, nargs="?")
     remove_parser.set_defaults(func=remove_task)
 
     args = parser.parse_args()				 #入力されたコマンドを分析
