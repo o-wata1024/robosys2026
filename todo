@@ -49,15 +49,23 @@ def list_tasks(args):					 #Todoのリスト表示
 
 def done_task(args):					 #タスク完了
     tasks = load_tasks()
-    for task in tasks:					 #指定されたidとタスクのidが一致してるか
-        if task["id"] == args.id:
-            tasks.remove(task)				 #一致したタスクの削除
+    if args.id is None:
+        task_id = sys.stdin.read().strip()
+        try:
+            task_id = int(task_id)
+        except ValueError:
+            print("Invalid task ID.", file=sys.stderr)
+            return
+    else:
+        task_id = args.id
+    for task in tasks:
+        if task["id"] == task_id:
+            tasks.remove(task)
             reset_ids(tasks)
             save_tasks(tasks)
-            print(f'Task completed: {task["task"]}')
-            return					 #指定されたタスクを消したら終了
-    print("Task not found.")
-
+            print(f'Task completed: {task["task"]}', file=sys.stderr)
+            return
+    print("Task not found.", file=sys.stderr)
 def remove_task(args):					 #タスクの削除
     tasks = load_tasks()
     for task in tasks:
@@ -85,7 +93,7 @@ def main():
     list_parser.set_defaults(func=list_tasks)
 
     done_parser = subparsers.add_parser("done")
-    done_parser.add_argument("id", type = int)
+    done_parser.add_argument("id", type = int, nargs="?")
     done_parser.set_defaults(func=done_task)
 
     remove_parser = subparsers.add_parser("remove")
