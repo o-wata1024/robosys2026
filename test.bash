@@ -25,7 +25,7 @@ echo 1 | ./todo done 2>/dev/null
 # タスクの削除
 echo "test task" | ./todo add
 echo 1 | ./todo remove
-./todo list | grep -q "No tasks."
+./todo list 2>&1 | grep -q "No tasks."
 
 echo "TODO test passed"
 
