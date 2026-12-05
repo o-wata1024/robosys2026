@@ -31,7 +31,7 @@ Todo Managerは、ターミナル上でタスクを登録・管理するため�
 
 以下のコマンドでリポジトリを取得してください。
 
-'''
+'''bash
 $ git clone https://github.com/o-wata1024/robosys2026.git
 '''
 
