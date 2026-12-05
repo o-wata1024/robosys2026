@@ -45,13 +45,13 @@ $ python3 --version
 
 ### タスクの追加
 
-$ echo "task" | ./todo
+$ echo "task" | ./todo add
 
 出力例: Task added: task
 
 ### タスク一覧の表示
 
-$ python3 todo.py list
+$ ./todo list
 
 出力例:ID  TASK
 
@@ -59,13 +59,13 @@ $ python3 todo.py list
 
 ### タスクの完了
 
-$ python3 todo.py done 1 (リスト内で表示された数字で)
+$ echo 1 | ./todo done (リスト内で表示された数字で)
 
 出力例:Task completed: task
 
 ### タスクの削除
 
-$ python3 todo.py remove 1
+$ echo 1 | ./todo remove 
 
 出力例:Task removed: task
 
