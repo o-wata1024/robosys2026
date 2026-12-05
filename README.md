@@ -15,17 +15,16 @@
 ## 概要
 
 Todo Managerは、ターミナル上でタスクを登録・管理するためのコマンドライン型Todo管理プログラムです。
- 
 タスクの追加、一覧表示、完了、削除などを簡単に行うことができます。
 登録したタスクはJSONファイルに保存されるため、プログラムを終了してもデータが保持されます。
 
 ## 動作環境
 
-- OS : Ubuntu (GitHub Actionsではubuntu-latestを使用)
+- OS:Ubuntu (GitHub Actionsではubuntu-latestを使用)
 
-- Python : Python 3.10、3.11、3.12、3.13、3.14
+- Python:Python 3.10、3.11、3.12、3.13、3.14
 
-- 使用ライブラリ : Python標準ライブラリ
+- 使用ライブラリ:Python標準ライブラリ
 
 ## インストール方法
 
