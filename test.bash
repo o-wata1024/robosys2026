@@ -28,5 +28,3 @@ echo 1 | ./todo remove
 ./todo list 2>&1 | grep -q "No tasks."
 
 echo "TODO test passed"
-
-exit $res
