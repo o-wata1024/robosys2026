@@ -55,7 +55,11 @@ $ python3 --version
 $ echo "task" | ./todo add
 ```
 
-出力例: Task added: task
+出力例: 
+
+```
+Task added: task
+```
 
 ### タスク一覧の表示
 
@@ -63,9 +67,13 @@ $ echo "task" | ./todo add
 $ ./todo list
 ```
 
-出力例:ID  TASK
+出力例:
 
-         1  task
+```
+ID  TASK
+
+1   task
+```
 
 ### タスクの完了
 
@@ -73,7 +81,11 @@ $ ./todo list
 $ echo 1 | ./todo done (リスト内で表示された数字で)
 ```
 
-出力例:Task completed: task
+出力例:
+
+```
+Task completed: task
+```
 
 ### タスクの削除
 
@@ -81,7 +93,11 @@ $ echo 1 | ./todo done (リスト内で表示された数字で)
 $ echo 1 | ./todo remove 
 ```
 
-出力例:Task removed: task
+出力例:
+
+```
+Task removed: task
+```
 
 ### データの保存
 
