@@ -20,11 +20,11 @@ Todo Managerは、ターミナル上でタスクを登録・管理するため�
 
 ## 動作環境
 
-- OS:Ubuntu (GitHub Actionsではubuntu-latestを使用)
+- OS: Ubuntu (GitHub Actionsではubuntu-latestを使用)
 
-- Python:Python 3.10、3.11、3.12、3.13、3.14
+- Python: Python 3.10、3.11、3.12、3.13、3.14
 
-- 使用ライブラリ:Python標準ライブラリ
+- 使用ライブラリ: Python標準ライブラリ
 
 ## インストール方法
 
@@ -76,8 +76,10 @@ ID  TASK
 
 ### タスクの完了
 
+リスト内に表示されたIDを指定してタスクを完了します。
+
 ```
-$ echo 1 | ./todo done (リスト内で表示された数字で)
+$ echo 1 | ./todo done
 ```
 
 出力例:
@@ -100,7 +102,7 @@ Task removed: task
 
 ### データの保存
 
-タスクはホームディレクトリにある~/.todo.jsonに保存されます。
+タスクはホームディレクトリにある`~/.todo.json`に保存されます。
 
 ## 使用技術
 
