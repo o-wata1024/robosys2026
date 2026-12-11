@@ -19,11 +19,8 @@ Todo Managerは、ターミナル上でタスクを登録・管理するため�
 登録したタスクはJSONファイルに保存されるため、プログラムを終了してもデータが保持されます。
 
 ## 動作環境
-
 - OS: Ubuntu (GitHub Actionsではubuntu-latestを使用)
-
 - Python: Python 3.10、3.11、3.12、3.13、3.14
-
 - 使用ライブラリ: Python標準ライブラリ
 
 ## インストール方法
@@ -105,13 +102,9 @@ Task removed: task
 タスクはホームディレクトリにある`~/.todo.json`に保存されます。
 
 ## 使用技術
-
 - Python3
-
 - argparse
-
 - json
-
 - pathlib
 
 ## ライセンス
