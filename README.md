@@ -106,13 +106,13 @@ removeコマンドを使用すると、指定したIDのタスクを一覧から
 ## コマンド一覧
 上記以外にも以下のコマンドでも実行できます。
 
-`$ ./todo add "task"` ：タスクを追加する。
+`$ ./todo add "task"` 　　：タスクを追加する。
 
-`$ ./todo list` 　　　：タスク一覧を表示する。
+`$ ./todo list` 　　　　　：タスク一覧を表示する。
 
-`$ ./todo done "task"` 　　　：指定したタスクを完了する。
+`$ ./todo done "task"` 　：指定したタスクを完了する。
 
-`$ ./todo remove "task"` 　　：指定したタスクを削除する。
+`$ ./todo remove "task"` ：指定したタスクを削除する。
 
 ## 使用技術
 - Python3
