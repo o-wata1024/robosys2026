@@ -41,5 +41,6 @@ echo 1 | ./todo remove 2>/dev/null
 
 # 空のタスクを追加
 echo "" | ./todo add 2>"$tmp/error"
-grep -Fxq "Task not found." "$tmp/error"
+grep -Fxq "Task is empty." "$tmp/error"
+
 echo "TODO test passed"
