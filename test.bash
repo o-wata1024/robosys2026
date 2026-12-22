@@ -43,4 +43,8 @@ echo 1 | ./todo remove 2>/dev/null
 echo "" | ./todo add 2>"$tmp/error"
 grep -Fxq "Task is empty." "$tmp/error"
 
+# 存在しないIDの指定
+echo 99 | ./todo done 2>"$tmp/error"
+grep -Fxq "Task not found." "$tmp/error"
+
 echo "TODO test passed"
