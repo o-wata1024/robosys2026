@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Wataru Ono
 # SPDX-License-Identifier: BSD-3-Clause
 
-set -e
+set -euo pipefail
 
 # TODOのテスト
 tmp=$(mktemp -d)
