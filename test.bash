@@ -33,8 +33,9 @@ run_test "標準入力によるタスク追加" env tmp="$tmp" bash -c '
     ./todo list | grep -Fqx "1  test task"
 '
 
-run_test "コマンドライン引数によるタスク追加" bash -c '
-    ./todo add "second task" 2>/dev/null
+run_test "コマンドライン引数によるタスク追加" env tmp="$tmp" bash -c '
+    ./todo add "second task" 2>"$tmp/error"
+    grep -Fxq "Task added: second task" "$tmp/error"
     ./todo list | grep -Fqx "2  second task"
 '
 
@@ -45,8 +46,9 @@ run_test "標準入力によるタスク完了" env tmp="$tmp" bash -c '
     ./todo list | grep -Fqx "1  second task"
 '
 
-run_test "コマンドライン引数によるタスク完了" bash -c '
-    ./todo done 1 2>/dev/null
+run_test "コマンドライン引数によるタスク完了" env tmp="$tmp" bash -c '
+    ./todo done 1 2>"$tmp/error"
+    grep -Fxq "Task completed: second task" "$tmp/error"
     ./todo list 2>&1 | grep -q "No tasks."
 '
 
@@ -58,9 +60,10 @@ run_test "標準入力によるタスク削除" env tmp="$tmp" bash -c '
     ./todo list 2>&1 | grep -q "No tasks."
 '
 
-run_test "コマンドライン引数によるタスク削除" bash -c '
+run_test "コマンドライン引数によるタスク削除" env tmp="$tmp"bash -c '
     ./todo add "fourth task" 2>/dev/null
-    ./todo remove 1 2>/dev/null
+    ./todo remove 1 2>"$tmp/error"
+    grep -Fxq "Task removed: fourth task" "$tmp/error"
     ./todo list 2>&1 | grep -q "No tasks."
 '
 # エラーの処理
