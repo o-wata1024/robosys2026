@@ -27,15 +27,16 @@ echo 1 | ./todo done 2>/dev/null
 
 # コマンドライン引数によるタスク完了
 ./todo done 1 2>/dev/null
-./todo list | grep -Fqx "No tasks"
+./todo list 2>&1 | grep -q "No tasks."
 
 # 標準入力によるタスク削除
 echo "third task" | ./todo add 2>/dev/null
 echo 1 | ./todo remove 2>/dev/null
-./todo list | grep -Fqx "No tasks"
+./todo list 2>&1 | grep -q "No tasks."
 
 # コマンドライン引数によるタスク削除
 ./todo add "fourth task" 2>/dev/null
 ./todo remove 1 2>/dev/null
+./todo list 2>&1 | grep -q "No tasks."
 
 echo "TODO test passed"
