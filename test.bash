@@ -7,14 +7,18 @@ set -e
 # TODOのテスト
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-
 export HOME="$tmp"
 
-# タスクを追加
-echo "test task" | ./todo add 2>/dev/null
+echo "TODO test start"
 
-# 一覧に表示されるか
-./todo list | grep -q "test task"
+# タスクを追加
+# 標準入力によるタスク追加
+echo "test task" | ./todo add 2>/dev/null
+./todo list | grep -Fqx "1 test task"
+
+# コマンドライン引数によるタスク追加
+./todo add "second task" 2>/dev/null
+./todo list | grep -Fqx "2 second task"
 
 # タスクを完了する
 echo 1 | ./todo done 2>/dev/null
