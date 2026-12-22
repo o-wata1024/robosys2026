@@ -60,7 +60,7 @@ run_test "標準入力によるタスク削除" env tmp="$tmp" bash -c '
     ./todo list 2>&1 | grep -q "No tasks."
 '
 
-run_test "コマンドライン引数によるタスク削除" env tmp="$tmp"bash -c '
+run_test "コマンドライン引数によるタスク削除" env tmp="$tmp" bash -c '
     ./todo add "fourth task" 2>/dev/null
     ./todo remove 1 2>"$tmp/error"
     grep -Fxq "Task removed: fourth task" "$tmp/error"
