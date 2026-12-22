@@ -21,8 +21,8 @@ run_test(){
         echo "OK"
     else
         echo "FAILED"
-	echo "エラー:$name" >&2
-	exit 1
+        echo "エラー:$name" >&2
+        exit 1
     fi
 }
 
