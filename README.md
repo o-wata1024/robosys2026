@@ -12,7 +12,7 @@
 
 # Todo Manager
 
-![test](https://github.com/o-wata1024/robosys2026/actions/workflows/test.yml/badge.svg)
+![test](https://github.com/o-wata1024/robosys2026/actions/workflows/test.yml/badge.svg?branch=main)
 
 ## 概要
 
