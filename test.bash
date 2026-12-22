@@ -11,10 +11,26 @@ export HOME="$tmp"
 
 echo "TODO test start"
 
+run_test(){
+    local name = "$1"
+    shift
+
+    echo -n "[TEST] $name ... "
+
+    if "$@"; then
+        echo "OK"
+    else
+        echo "FAILED"
+	echo "エラー:$name" >&2
+	exit 1
+    fi
+}
+
 # タスクを追加
-# 標準入力によるタスク追加
-echo "test task" | ./todo add 2>/dev/null
-./todo list | grep -Fqx "1  test task"
+run_test " 標準入力によるタスク追加" bash -c '
+    echo "test task" | ./todo add 2>/dev/null
+    ./todo list | grep -Fqx "1  test task"
+'
 
 # コマンドライン引数によるタスク追加
 ./todo add "second task" 2>/dev/null
