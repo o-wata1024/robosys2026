@@ -27,7 +27,7 @@ run_test(){
 }
 
 # タスクを追加
-run_test " 標準入力によるタスク追加" bash -c '
+run_test "標準入力によるタスク追加" bash -c '
     echo "test task" | ./todo add 2>/dev/null
     ./todo list | grep -Fqx "1  test task"
 '
@@ -61,17 +61,17 @@ run_test "コマンドライン引数によるタスク削除" bash -c '
     ./todo list 2>&1 | grep -q "No tasks."
 '
 # エラーの処理
-run_test "空のタスクを追加" bash -c '
+run_test "空のタスクを追加" env tmp="$tmp" bash -c '
     echo "" | ./todo add 2>"$tmp/error"
     grep -Fxq "Task is empty." "$tmp/error"
 '
 
-run_test "存在しないIDの指定" bash -c '
+run_test "存在しないIDの指定" env tmp="$tmp" bash -c '
     echo 99 | ./todo done 2>"$tmp/error"
     grep -Fxq "Task not found." "$tmp/error"
 '
 # 空の一覧の確認
-run_test "空のタスク一覧の表示" bash -c '
+run_test "空のタスク一覧の表示" env tmp="$tmp" bash -c '
     ./todo list >"$tmp/output" 2>"$tmp/error"
     test ! -s "$tmp/output"
     grep -Fxq "No tasks." "$tmp/error"
