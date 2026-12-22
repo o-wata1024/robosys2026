@@ -47,4 +47,9 @@ grep -Fxq "Task is empty." "$tmp/error"
 echo 99 | ./todo done 2>"$tmp/error"
 grep -Fxq "Task not found." "$tmp/error"
 
+# 空の一覧の確認
+./todo list >"$tmp/output" 2>"$tmp/error"
+test ! -s "$tmp/output"
+grep -Fxq "No tasks." "$tmp/error"
+
 echo "TODO test passed"
