@@ -21,14 +21,21 @@ echo "test task" | ./todo add 2>/dev/null
 ./todo list | grep -Fqx "2  second task"
 
 # タスクを完了する
+# 標準入力によるタスク完了
 echo 1 | ./todo done 2>/dev/null
+./todo list | grep -Fqx "1  second task"
 
-# 完了後に一覧が空になるか
-./todo list 2>&1 | grep -q "No tasks."
+# コマンドライン引数によるタスク完了
+./todo done 1 2>/dev/null
+./todo list | grep -Fqx "No tasks"
 
-# タスクの削除
-echo "test task" | ./todo add
-echo 1 | ./todo remove
-./todo list 2>&1 | grep -q "No tasks."
+# 標準入力によるタスク削除
+echo "third task" | ./todo add 2>/dev/null
+echo 1 | ./todo remove 2>/dev/null
+./todo list | grep -Fqx "No tasks"
+
+# コマンドライン引数によるタスク削除
+./todo add "fourth task" 2>/dev/null
+./todo remove 1 2>/dev/null
 
 echo "TODO test passed"
