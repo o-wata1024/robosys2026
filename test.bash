@@ -27,8 +27,9 @@ run_test(){
 }
 
 # タスクを追加
-run_test "標準入力によるタスク追加" bash -c '
-    echo "test task" | ./todo add 2>/dev/null
+run_test "標準入力によるタスク追加" env tmp="$tmp" bash -c '
+    echo "test task" | ./todo add 2>"$tmp/error"
+    grep -Fxq "Task added: test task" "$tmp/error"
     ./todo list | grep -Fqx "1  test task"
 '
 
@@ -38,8 +39,9 @@ run_test "コマンドライン引数によるタスク追加" bash -c '
 '
 
 # タスクを完了する
-run_test "標準入力によるタスク完了" bash -c '
-    echo 1 | ./todo done 2>/dev/null
+run_test "標準入力によるタスク完了" env tmp="$tmp" bash -c '
+    echo 1 | ./todo done 2>"$tmp/error"
+    grep -Fxq "Task completed: test task" "$tmp/error"
     ./todo list | grep -Fqx "1  second task"
 '
 
@@ -49,9 +51,10 @@ run_test "コマンドライン引数によるタスク完了" bash -c '
 '
 
 # タスクを削除する
-run_test "標準入力によるタスク削除" bash -c '
+run_test "標準入力によるタスク削除" env tmp="$tmp" bash -c '
     echo "third task" | ./todo add 2>/dev/null
-    echo 1 | ./todo remove 2>/dev/null
+    echo 1 | ./todo remove 2>"$tmp/error"
+    grep -Fxq "Task removed: third task" "$tmp/error"
     ./todo list 2>&1 | grep -q "No tasks."
 '
 
