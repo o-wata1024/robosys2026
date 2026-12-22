@@ -12,7 +12,7 @@ export HOME="$tmp"
 echo "TODO test start"
 
 run_test(){
-    local name = "$1"
+    local name="$1"
     shift
 
     echo -n "[TEST] $name ... "
