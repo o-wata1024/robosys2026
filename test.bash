@@ -39,4 +39,7 @@ echo 1 | ./todo remove 2>/dev/null
 ./todo remove 1 2>/dev/null
 ./todo list 2>&1 | grep -q "No tasks."
 
+# 空のタスクを追加
+echo "" | ./todo add 2>"$tmp/error"
+grep -Fxq "Task not found." "$tmp/error"
 echo "TODO test passed"
